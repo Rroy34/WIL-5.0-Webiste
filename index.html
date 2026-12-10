@@ -8,8 +8,8 @@
   <title>
    Women in Leadership 5.0 | BML Munjal University
   </title>
-  <link href="style.css?v=12" rel="stylesheet"/>
-  <script defer="" src="script.js?v=12">
+  <link href="style.css?v=15" rel="stylesheet"/>
+  <script defer="" src="script.js?v=16">
   </script>
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -198,7 +198,7 @@
     line-height: 1.65;
    }
    /* Section boundaries carry the dividers; internal layouts use spacing. */
-   main > .section { border-top: 1px solid #5c0c7038; border-bottom: 0; }
+   main > .section:where(#conference-overview, #objectives, #fireside-panel, #agenda) { border-top: 1px solid #5c0c7038; border-bottom: 0; }
    .theme-card > a, .workshop-card .workshop-note, .conference-countdown,
    .date-card-link, .schedule-item, .wil-video-heading, .wil-gallery-heading {
     border-top: 0;
@@ -228,7 +228,7 @@
   <div class="wil-masthead-slot">
    <div class="wil-hero-top">
     <a aria-label="BML Munjal University and WIL home" class="wil-hero-brand" href="#top">
-     <img alt="BML Munjal University — Women in Leadership" class="wil-brand-logo" decoding="async" fetchpriority="high" src="assets/images/BMU-WIL-Logo_2026_White.png"/>
+     <img alt="BML Munjal University — Women in Leadership" class="wil-brand-logo" decoding="async" fetchpriority="high" src="assets/images/BMU-WIL-Logo_2026_White.webp"/>
     </a>
     <p class="masthead-context">
      WIL 5.0
@@ -295,6 +295,13 @@
    </div>
   </div>
   <header class="wil-hero" id="top">
+   <div class="hero-media" aria-hidden="true">
+    <img alt="" decoding="async" src="assets/images/hero-video-poster.webp"/>
+    <video class="hero-media-video" muted loop playsinline preload="none" hidden></video>
+   </div>
+   <button class="hero-media-toggle" type="button" aria-label="Play background video" hidden>
+    <span aria-hidden="true">▶</span>
+   </button>
    <div aria-hidden="true" class="wil-hero-silhouettes">
     <span class="hero-edition-mark">
      05
@@ -334,7 +341,7 @@
       <button class="registration-status" type="button" disabled>Registrations Open Soon</button>
      </div>
     </div>
-    <img alt="Illustration of a woman standing confidently with a flowing cape" class="hero-cape" height="1536" src="assets/images/woman_with_cape.png" width="1024"/>
+    <img alt="Illustration of a woman standing confidently with a flowing cape" class="hero-cape" height="1536" src="assets/images/woman-and-cape-shadow.webp" width="1024"/>
     <aside aria-labelledby="conference-date-heading" class="conference-date-card">
      <p class="date-card-label" id="conference-date-heading">
       SAVE THE DATE
@@ -434,7 +441,7 @@
    <section aria-labelledby="conference-overview-title" class="section" id="conference-overview">
     <div class="wrap about-grid">
      <div class="video-card">
-      <img alt="Women in Leadership conference gathering" src="assets/images/photo-03.jpg"/>
+      <img alt="Women in Leadership conference gathering" src="assets/images/video-poster-01.webp" loading="lazy" decoding="async"/>
       <button aria-label="Play conference teaser" class="play" type="button">
        ▶
       </button>
@@ -522,285 +529,6 @@
      </div>
     </div>
    </section>
-   <section aria-labelledby="keynote-speaker-title" class="section speaker-feature-section" id="keynote-speaker">
-    <div class="wrap">
-     <div class="keynote-editorial">
-      <div>
-       <p class="eyebrow">
-        THE OPENING KEYNOTE · 10:00–10:30 AM
-       </p>
-       <h2 class="blue-title" id="keynote-speaker-title">
-        Ambition.
-         
-        Action.
-         
-        Achievement.
-       </h2>
-      </div>
-      <div class="keynote-context">
-       <span class="session-format">
-        A LEADERSHIP JOURNEY IN THREE DIMENSIONS
-       </span>
-       <p>
-        What do we aspire to change? How do we put that ambition into practice? And what does meaningful achievement look like—for ourselves, our organisations and the people who follow?
-       </p>
-       <p>
-        The opening address sets the context for a day connecting professional aspirations with choices, capabilities and lasting impact.
-       </p>
-       <span class="announcement-note">
-        Keynote speaker to be announced.
-       </span>
-      </div>
-     </div>
-    </div>
-   </section>
-   <section aria-labelledby="fireside-panel-title" class="section speaker-panel-section" id="fireside-panel">
-    <div class="wrap">
-     <div class="section-intro">
-      <p class="eyebrow">
-       FROM ASPIRATION TO INFLUENCE
-      </p>
-      <h2 class="blue-title" id="fireside-panel-title">
-       The conversations shaping the day
-      </h2>
-      <p class="subheading">
-       A connected morning of industry perspectives, alumni experiences and evidence of impact.
-      </p>
-     </div>
-     <div class="programme-pillar-grid">
-      <article class="programme-pillar" id="panel-ambition">
-       <p class="pillar-label">
-        01 / AMBITION
-       </p>
-       <p class="session-time">
-        10:30–11:30 AM · PANEL I
-       </p>
-       <h3>
-        Rewriting the Code
-       </h3>
-       <p class="session-subtitle">
-        Women Shaping Decisions, Organisations and the Future
-       </p>
-       <p>
-        Explore strategic influence, AI and bias, and the role of women in building and governing the technologies shaping work.
-       </p>
-      </article>
-      <article class="programme-pillar" id="panel-action">
-       <p class="pillar-label">
-        02 / ACTION
-       </p>
-       <p class="session-time">
-        11:45 AM–12:45 PM · PANEL II
-       </p>
-       <h3>
-        From the WIL Journey to the Workplace
-       </h3>
-       <p class="session-subtitle">
-        Turning Learning into Leadership Action
-       </p>
-       <p>
-        A moderated conversation with WIL alumni on professional voice, workplace choices, confidence and the networks that support progress.
-       </p>
-      </article>
-      <article class="programme-pillar" id="wil-impact">
-       <p class="pillar-label">
-        03 / ACHIEVEMENT
-       </p>
-       <p class="session-time">
-        12:45–1:00 PM · REPORT UNVEILING
-       </p>
-       <h3>
-        The WIL Effect
-       </h3>
-       <p class="session-subtitle">
-        From Learning to Leadership
-       </p>
-       <p>
-        The WIL Impact Report brings together the experiences and outcomes of BMU's Women in Leadership programme and previous conferences.
-       </p>
-      </article>
-     </div>
-     <div class="workshop-intro" id="workshops">
-      <p class="eyebrow">
-       TWO PARALLEL EXPERIENTIAL WORKSHOPS · 2:00–4:00 PM
-      </p>
-      <h1>
-       Her Future. Her Finances. Her Voice.
-	  </h1>
-      <p>
-       Choose one workshop at registration. Both focus on practical situations, guided exercises and takeaways you can apply.
-      </p>
-     </div>
- <div class="workshop-showcase">
-  <div
-    class="workshop-tabs"
-    role="tablist"
-    aria-label="Explore one workshop"
-    hidden
-  >
-    <button
-      type="button"
-      id="workshop-finances-tab"
-      role="tab"
-      aria-controls="workshop-finances"
-      aria-selected="true"
-    >
-      Her Finances
-    </button>
-
-    <button
-      type="button"
-      id="workshop-voice-tab"
-      role="tab"
-      aria-controls="workshop-voice"
-      aria-selected="false"
-      tabindex="-1"
-    >
-      Her Voice
-    </button>
-  </div>
-
-  <div class="workshop-grid">
-    <!-- WORKSHOP I -->
-    <article
-      class="workshop-card"
-      id="workshop-finances"
-      aria-labelledby="workshop-finances-tab"
-    >
-      <div class="workshop-portrait">
-        <img
-          src="assets/images/workshops/rishita.jfif"
-          alt="Her Finances workshop facilitator"
-          width="600"
-          height="750"
-          loading="lazy"
-        >
-      </div>
-
-      <div class="workshop-details">
-        <p class="workshop-eyebrow">Workshop I · Her Finances</p>
-
-        <h3>Building Wealth with Intent</h3>
-
-        <ul class="workshop-outcomes">
-          <li><strong>Set goals. Build your investment plan.</strong></li>
-          <li><strong>Make your salary and benefits work harder.</strong></li>
-          <li><strong>Protect your future through life’s transitions.</strong></li>
-        </ul>
-
-        <p class="workshop-disclaimer">
-          Financial education only; no personalised investment advice
-          or product promotion.
-        </p>
-      </div>
-
-      <footer class="workshop-bio">
-        <div class="workshop-identity">
-          <span class="workshop-eyebrow">Meet your facilitator</span>
-
-          <!-- Replace with the confirmed speaker name and LinkedIn URL. -->
-          <a
-            class="workshop-name"
-            href="https://www.linkedin.com/in/REPLACE-FINANCES-PROFILE/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            [Speaker name]
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <!-- Replace with a verified two–three-line biography. -->
-        <p>
-          [Speaker’s role and organisation.] [Their relevant expertise
-          and the practical perspective they bring to financial planning,
-          investing and long-term independence.]
-        </p>
-      </footer>
-    </article>
-
-    <!-- WORKSHOP II -->
-    <article
-      class="workshop-card"
-      id="workshop-voice"
-      aria-labelledby="workshop-voice-tab"
-    >
-      <div class="workshop-portrait">
-        <img
-          src="assets/images/workshops/prakriti.jfif"
-          alt="Her Voice workshop facilitator"
-          width="600"
-          height="750"
-          loading="lazy"
-        >
-      </div>
-
-      <div class="workshop-details">
-        <p class="workshop-eyebrow">Workshop II · Her Voice</p>
-
-        <h3>Personal Brand, Presence and Negotiation</h3>
-
-        <ul class="workshop-outcomes">
-          <li><strong>Build a personal brand that reflects your value.</strong></li>
-          <li><strong>Speak with confidence. Get your ideas heard.</strong></li>
-          <li><strong>Negotiate your next opportunity with purpose.</strong></li>
-        </ul>
-
-        <p class="workshop-disclaimer">
-          Practise through workplace scenarios and guided exercises.
-        </p>
-      </div>
-
-      <footer class="workshop-bio">
-        <div class="workshop-identity">
-          <span class="workshop-eyebrow">Meet your facilitator</span>
-
-          <!-- Replace with the confirmed speaker name and LinkedIn URL. -->
-          <a
-            class="workshop-name"
-            href="https://www.linkedin.com/in/REPLACE-VOICE-PROFILE/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            [Speaker name]
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-
-        <!-- Replace with a verified two–three-line biography. -->
-        <p>
-          [Speaker’s role and organisation.] [Their experience in leadership,
-          communication or negotiation, and how they help professionals
-          build credibility and communicate their value.]
-        </p>
-      </footer>
-    </article>
-  </div>
-</div>    
-<div class="fireside-feature">
-      <div>
-       <p class="eyebrow">
-        FIRESIDE CHAT · 4:15–4:45 PM
-       </p>
-       <h3>
-        The Courage Behind the Crown
-       </h3>
-       <p>
-        An unfiltered conversation on success, setbacks and leadership—the decisions, turning points and people behind a professional journey.
-       </p>
-      </div>
-      <p class="fireside-reflection">
-       One Dream.
-        
-       One Dare.
-        
-       One Action.
-        
-       One Achievement.
-      </p>
-     </div>
-    </div>
-   </section>
    <section aria-labelledby="who-should-attend-title" class="attend" id="who-should-attend">
     <div class="wrap">
      <p class="eyebrow">
@@ -858,6 +586,87 @@
       <span>
        Aspiring Changemakers
       </span>
+     </div>
+    </div>
+   </section>
+   <section aria-labelledby="fireside-panel-title" class="section speaker-panel-section" id="fireside-panel">
+    <div class="wrap">
+     <div class="section-intro">
+      <p class="eyebrow">
+       FROM ASPIRATION TO INFLUENCE
+      </p>
+      <h2 class="blue-title" id="fireside-panel-title">
+       The conversations shaping the day
+      </h2>
+      <p class="subheading">
+       A connected morning of industry perspectives, alumni experiences and evidence of impact.
+      </p>
+     </div>
+     <div class="keynote-strip" id="keynote-speaker">
+      <span>Opening Keynote</span>
+      <span>10:00–10:30 AM</span>
+     </div>
+     <div class="programme-pillar-grid">
+      <article class="programme-pillar keynote-postcard" id="panel-ambition">
+       <h3 class="keynote-postcard-label"><button type="button" class="keynote-postcard-toggle" aria-expanded="false" aria-controls="panel-ambition-description">AMBITION</button></h3>
+       <div class="keynote-postcard-reveal" id="panel-ambition-description" aria-hidden="true">
+        <p class="pillar-label">
+         01 / AMBITION
+        </p>
+        <p class="session-time">
+         10:30–11:30 AM · PANEL I
+        </p>
+        <h3>
+         Rewriting the Code
+        </h3>
+        <p class="session-subtitle">
+         Women Shaping Decisions, Organisations and the Future
+        </p>
+        <p>
+         Explore strategic influence, AI and bias, and the role of women in building and governing the technologies shaping work.
+        </p>
+       </div>
+      </article>
+      <article class="programme-pillar keynote-postcard" id="panel-action">
+       <h3 class="keynote-postcard-label"><button type="button" class="keynote-postcard-toggle" aria-expanded="false" aria-controls="panel-action-description">ACTION</button></h3>
+       <div class="keynote-postcard-reveal" id="panel-action-description" aria-hidden="true">
+        <p class="pillar-label">
+         02 / ACTION
+        </p>
+        <p class="session-time">
+         11:45 AM–12:45 PM · PANEL II
+        </p>
+        <h3>
+         From the WIL Journey to the Workplace
+        </h3>
+        <p class="session-subtitle">
+         Turning Learning into Leadership Action
+        </p>
+        <p>
+         A moderated conversation with WIL alumni on professional voice, workplace choices, confidence and the networks that support progress.
+        </p>
+       </div>
+      </article>
+      <article class="programme-pillar keynote-postcard" id="wil-impact">
+       <h3 class="keynote-postcard-label"><button type="button" class="keynote-postcard-toggle" aria-expanded="false" aria-controls="wil-impact-description">ACHIEVEMENT</button></h3>
+       <div class="keynote-postcard-reveal" id="wil-impact-description" aria-hidden="true">
+        <p class="pillar-label">
+         03 / ACHIEVEMENT
+        </p>
+        <p class="session-time">
+         12:45–1:00 PM · REPORT UNVEILING
+        </p>
+        <h3>
+         The WIL Effect
+        </h3>
+        <p class="session-subtitle">
+         From Learning to Leadership
+        </p>
+        <p>
+         The WIL Impact Report brings together the experiences and outcomes of BMU's Women in Leadership programme and previous conferences.
+        </p>
+       </div>
+      </article>
      </div>
     </div>
    </section>
@@ -1212,7 +1021,189 @@
       Programme proposed in the WIL 5.0 concept note. Session details and speakers will be confirmed.
      </p>
     </div>
-   <!-- </section>
+   </section>
+   <div class="wrap">
+     <div class="workshop-intro" id="workshops">
+      <p class="eyebrow">
+       TWO PARALLEL EXPERIENTIAL WORKSHOPS · 2:00–4:00 PM
+      </p>
+      <h1>
+       Her Future. Her Finances. Her Voice.
+	  </h1>
+      <p>
+       Choose one workshop at registration. Both focus on practical situations, guided exercises and takeaways you can apply.
+      </p>
+     </div>
+ <div class="workshop-showcase">
+  <div
+    class="workshop-tabs"
+    role="tablist"
+    aria-label="Explore one workshop"
+    hidden
+  >
+    <button
+      type="button"
+      id="workshop-finances-tab"
+      role="tab"
+      aria-controls="workshop-finances"
+      aria-selected="true"
+    >
+      Her Finances
+    </button>
+
+    <button
+      type="button"
+      id="workshop-voice-tab"
+      role="tab"
+      aria-controls="workshop-voice"
+      aria-selected="false"
+      tabindex="-1"
+    >
+      Her Voice
+    </button>
+  </div>
+
+  <div class="workshop-grid">
+    <!-- WORKSHOP I -->
+    <article
+      class="workshop-card"
+      id="workshop-finances"
+      aria-labelledby="workshop-finances-tab"
+    >
+      <div class="workshop-portrait">
+        <img
+          src="assets/images/workshops/rishita.jfif"
+          alt="Her Finances workshop facilitator"
+          width="600"
+          height="750"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="workshop-details">
+        <p class="workshop-eyebrow">Workshop I · Her Finances</p>
+
+        <h3>Building Wealth with Intent</h3>
+
+        <ul class="workshop-outcomes">
+          <li><strong>Set goals. Build your investment plan.</strong></li>
+          <li><strong>Make your salary and benefits work harder.</strong></li>
+          <li><strong>Protect your future through life’s transitions.</strong></li>
+        </ul>
+
+        <p class="workshop-disclaimer">
+          Financial education only; no personalised investment advice
+          or product promotion.
+        </p>
+      </div>
+
+      <footer class="workshop-bio">
+        <div class="workshop-identity">
+          <span class="workshop-eyebrow">Meet your facilitator</span>
+
+          <!-- Replace with the confirmed speaker name and LinkedIn URL. -->
+          <a
+            class="workshop-name"
+            href="https://www.linkedin.com/in/REPLACE-FINANCES-PROFILE/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            [Speaker name]
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Replace with a verified two–three-line biography. -->
+        <p>
+          [Speaker’s role and organisation.] [Their relevant expertise
+          and the practical perspective they bring to financial planning,
+          investing and long-term independence.]
+        </p>
+      </footer>
+    </article>
+
+    <!-- WORKSHOP II -->
+    <article
+      class="workshop-card"
+      id="workshop-voice"
+      aria-labelledby="workshop-voice-tab"
+    >
+      <div class="workshop-portrait">
+        <img
+          src="assets/images/workshops/prakriti.jfif"
+          alt="Her Voice workshop facilitator"
+          width="600"
+          height="750"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="workshop-details">
+        <p class="workshop-eyebrow">Workshop II · Her Voice</p>
+
+        <h3>Personal Brand, Presence and Negotiation</h3>
+
+        <ul class="workshop-outcomes">
+          <li><strong>Build a personal brand that reflects your value.</strong></li>
+          <li><strong>Speak with confidence. Get your ideas heard.</strong></li>
+          <li><strong>Negotiate your next opportunity with purpose.</strong></li>
+        </ul>
+
+        <p class="workshop-disclaimer">
+          Practise through workplace scenarios and guided exercises.
+        </p>
+      </div>
+
+      <footer class="workshop-bio">
+        <div class="workshop-identity">
+          <span class="workshop-eyebrow">Meet your facilitator</span>
+
+          <!-- Replace with the confirmed speaker name and LinkedIn URL. -->
+          <a
+            class="workshop-name"
+            href="https://www.linkedin.com/in/REPLACE-VOICE-PROFILE/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            [Speaker name]
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Replace with a verified two–three-line biography. -->
+        <p>
+          [Speaker’s role and organisation.] [Their experience in leadership,
+          communication or negotiation, and how they help professionals
+          build credibility and communicate their value.]
+        </p>
+      </footer>
+    </article>
+  </div>
+</div>
+<div class="fireside-feature">
+      <div>
+       <p class="eyebrow">
+        FIRESIDE CHAT · 4:15–4:45 PM
+       </p>
+       <h3>
+        The Courage Behind the Crown
+       </h3>
+       <p>
+        An unfiltered conversation on success, setbacks and leadership—the decisions, turning points and people behind a professional journey.
+       </p>
+      </div>
+      <p class="fireside-reflection">
+       One Dream.
+
+       One Dare.
+
+       One Action.
+
+       One Achievement.
+      </p>
+     </div>
+   </div>
+   <!-- Archive photo dialog -->
    <dialog aria-label="Enlarged conference photograph" aria-labelledby="wilPhotoCaption" class="wil-photo-modal" id="wilPhotoModal">
     <button aria-label="Close photograph" class="wil-photo-modal-close" type="button">
      ×
@@ -1227,7 +1218,7 @@
     <p class="wil-photo-caption" id="wilPhotoCaption">
      Conference photograph
     </p>
-   </dialog> -->
+   </dialog>
    <section aria-labelledby="people-title" class="section" id="speakers-people">
     <span id="wil-media">
     </span>
@@ -1407,51 +1398,6 @@
        </div>
       </article>
      </div>
-     <div aria-label="Highlights from published speaker profiles" class="people-highlights">
-      <h3>
-       Leadership in practice
-      </h3>
-      <p class="highlight-note">
-       Highlights from BMU’s published profiles
-      </p>
-      <div aria-live="polite" id="peopleHighlight">
-       <article>
-        <p>
-         A career spanning biotechnology, enterprise and women’s leadership.
-        </p>
-        <strong>
-         Dr. Suchitra Ella · WIL 4.0
-        </strong>
-       </article>
-       <article hidden="">
-        <p>
-         Public-service experience across education, healthcare and district administration.
-        </p>
-        <strong>
-         Tanu Kashyap · WIL 3.0
-        </strong>
-       </article>
-       <article hidden="">
-        <p>
-         Education initiatives connecting teacher development with opportunities for underserved students.
-        </p>
-        <strong>
-         Mamta Saikia · WIL 3.0
-        </strong>
-       </article>
-      </div>
-      <div class="highlight-controls">
-       <button aria-label="Previous profile highlight" id="highlightPrev" type="button">
-        ←
-       </button>
-       <button aria-label="Next profile highlight" id="highlightNext" type="button">
-        →
-       </button>
-       <button id="highlightPause" type="button">
-        Pause rotation
-       </button>
-      </div>
-     </div>
     </div>
    </section>
    <section aria-labelledby="past-speakers-title" class="section past-speakers-section" id="past-speakers">
@@ -1510,37 +1456,37 @@
          </div>
          <div class="spoken-slides" aria-live="off">
          <figure class="spoken-slide">
-          <img src="assets/images/testimonials/Tanu Kashyap.png"
+          <img src="assets/images/testimonials/Tanu Kashyap.webp"
                alt="Testimonial from Tanu Kashyap" loading="lazy" decoding="async"/>
           <figcaption>Tanu Kashyap</figcaption>
          </figure>
          <figure class="spoken-slide">
-          <img src="assets/images/testimonials/Dharam Rakshit.png"
+          <img src="assets/images/testimonials/Dharam Rakshit.webp"
                alt="Testimonial from Dharam Rakshit" loading="lazy" decoding="async"/>
           <figcaption>Dharam Rakshit</figcaption>
          </figure>
          <figure class="spoken-slide">
-          <img src="assets/images/testimonials/Lakshmi Venkatesh.png"
+          <img src="assets/images/testimonials/Lakshmi Venkatesh.webp"
                alt="Testimonial from Lakshmi Venkatesh" loading="lazy" decoding="async"/>
           <figcaption>Lakshmi Venkatesh</figcaption>
          </figure>
          <figure class="spoken-slide">
-          <img src="assets/images/testimonials/Mamta Saikia.png"
+          <img src="assets/images/testimonials/Mamta Saikia.webp"
                alt="Testimonial from Mamta Saikia" loading="lazy" decoding="async"/>
           <figcaption>Mamta Saikia</figcaption>
          </figure>
          <figure class="spoken-slide">
-          <img src="assets/images/testimonials/Neeti Banga.png"
+          <img src="assets/images/testimonials/Neeti Banga.webp"
                alt="Testimonial from Neeti Banga" loading="lazy" decoding="async"/>
           <figcaption>Neeti Banga</figcaption>
          </figure>
          <figure class="spoken-slide">
-          <img src="assets/images/testimonials/Pooja Salwan.png"
+          <img src="assets/images/testimonials/Pooja Salwan.webp"
                alt="Testimonial from Pooja Salwan" loading="lazy" decoding="async"/>
           <figcaption>Pooja Salwan</figcaption>
          </figure>
          <figure class="spoken-slide">
-          <img src="assets/images/testimonials/Shell.png"
+          <img src="assets/images/testimonials/Shell.webp"
                alt="Testimonial from Shell" loading="lazy" decoding="async"/>
           <figcaption>Shell</figcaption>
          </figure>
@@ -1812,7 +1758,7 @@
        </div>
       </article>
       <article class="committee-card">
-       <img alt="Krishna Aditya Singh" loading="lazy" src="assets/images/committee/Krishna.jpg"/>
+       <img alt="Krishna Aditya Singh" loading="lazy" src="assets/images/committee/krishna.jpg"/>
        <div class="committee-details">
         <h3>
          Krishna Aditya Singh
@@ -2073,7 +2019,7 @@
          INDUSTRY PARTNER
         </span>
         <div class="sponsor-logo-frame">
-         <img alt="nasscom" class="sponsor-logo" decoding="async" loading="lazy" src="assets/images/nasscomlogo.png"/>
+         <img alt="nasscom" class="sponsor-logo" decoding="async" loading="lazy" src="assets/images/nasscomlogo.webp"/>
         </div>
         <p>
          Industry Partner
@@ -2084,7 +2030,7 @@
          MEDIA PARTNER
         </span>
         <div class="sponsor-logo-frame">
-         <img alt="ThePrint" class="sponsor-logo" decoding="async" loading="lazy" src="assets/images/the_print_logo.png"/>
+         <img alt="ThePrint" class="sponsor-logo" decoding="async" loading="lazy" src="assets/images/the_print_logo.webp"/>
         </div>
         <p>
          Media Partner

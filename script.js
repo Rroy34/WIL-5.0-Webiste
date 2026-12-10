@@ -6,9 +6,9 @@
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const behavior = () => motion.matches ? "auto" : "smooth";
   const pad = number => String(number).padStart(2, "0");
-  const photoPath = number => `assets/images/photo-${pad(number)}.jpg`;
-  const posterPath = number => `assets/images/video-poster-${pad(number)}.jpg`;
-  const videoPath = number => `assets/videos/video-${pad(number)}.mp4`;
+  const photoPath = number => number === 3 ? "assets/images/group.jpg" : `assets/images/photo-${pad(number)}.jpg`;
+  const posterPath = number => `assets/images/video-poster-${pad(number)}.webp`;
+  const conferenceVideoUrl = "https://res.cloudinary.com/pvzop587/video/upload/v1796341834/7K2A1377.mp4";
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -96,7 +96,8 @@
         const card = make("div", "wil-testimonial-card");
         const button = make("button", "wil-video-thumb");
         button.type = "button";
-        button.dataset.video = videoPath(n);
+        button.dataset.video = conferenceVideoUrl;
+        if (![1, 2, 11].includes(n)) button.classList.add("has-portrait-poster");
         button.dataset.poster = posterPath(n);
         button.dataset.title = `WIL conference story ${pad(n)}`;
         button.setAttribute("aria-label", `Play WIL conference story ${n}`);
@@ -136,6 +137,72 @@
         document.body.classList.add("modal-open");
       }
     };
+  }
+
+  function initialiseKeynotePostcards() {
+    $$("#fireside-panel .keynote-postcard").forEach(card => {
+      const button = $(".keynote-postcard-toggle", card);
+      const description = document.getElementById(button.getAttribute("aria-controls"));
+      const setExpanded = expanded => {
+        button.setAttribute("aria-expanded", String(expanded));
+        description.setAttribute("aria-hidden", String(!expanded));
+      };
+
+      card.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") setExpanded(true);
+      });
+      card.addEventListener("pointerleave", event => {
+        if (event.pointerType === "mouse") setExpanded(false);
+      });
+      button.addEventListener("click", event => {
+        setExpanded(event.pointerType === "mouse" || button.getAttribute("aria-expanded") === "false");
+      });
+      card.addEventListener("keydown", event => {
+        if (event.key === "Escape") setExpanded(false);
+      });
+    });
+  }
+
+  function initialiseHeroVideo() {
+    const video = $(".hero-media-video");
+    const toggle = $(".hero-media-toggle");
+    if (!video || !toggle) return;
+    const icon = $("span", toggle);
+    let startPending = false;
+    const updateToggle = () => {
+      toggle.setAttribute("aria-label", video.paused ? "Play background video" : "Pause background video");
+      icon.textContent = video.paused ? "▶" : "Ⅱ";
+    };
+    const start = async () => {
+      if (startPending || !video.paused) return;
+      startPending = true;
+      if (!video.getAttribute("src")) video.src = conferenceVideoUrl;
+      try {
+        await video.play();
+      } catch {
+        updateToggle();
+      } finally {
+        startPending = false;
+      }
+    };
+    video.addEventListener("playing", () => {
+      video.hidden = false;
+      updateToggle();
+    });
+    video.addEventListener("pause", updateToggle);
+    video.addEventListener("error", () => {
+      video.hidden = true;
+      toggle.hidden = true;
+    });
+    toggle.addEventListener("click", () => {
+      if (video.paused && !startPending) start();
+      else video.pause();
+    });
+    motion.addEventListener("change", () => {
+      if (motion.matches) video.pause();
+    });
+    toggle.hidden = false;
+    if (!motion.matches) start();
   }
 
   function initialiseVideos() {
@@ -179,8 +246,8 @@
     });
     const teaser = $(".video-card .play");
     if (teaser) {
-      teaser.dataset.video = videoPath(1);
-      teaser.dataset.poster = photoPath(3);
+      teaser.dataset.video = conferenceVideoUrl;
+      teaser.dataset.poster = posterPath(1);
       teaser.dataset.title = "Women in Leadership — conference film";
     }
   }
@@ -353,6 +420,9 @@
   }
 
   function revealPanel(target) {
+    const postcard = target.closest(".keynote-postcard-reveal");
+    const postcardButton = postcard?.previousElementSibling?.querySelector(".keynote-postcard-toggle");
+    if (postcardButton?.getAttribute("aria-expanded") === "false") postcardButton.click();
     const panel = target.closest('[role="tabpanel"]');
     if (panel?.classList.contains("workshop-card")) selectWorkshop(panel.id);
     else if (panel) activateTab(panel.getAttribute("aria-labelledby"));
@@ -511,31 +581,10 @@
     next: ".wil-carousel-next", dots: ".wil-carousel-dots"
   }));
   initialiseSchedule();
+  initialiseKeynotePostcards();
+  initialiseHeroVideo();
   initialiseVideos();
   initialisePhotos();
   updateNavigation();
   if (location.hash) followHash();
-  const highlightBox = $("#peopleHighlight");
-  if (highlightBox) {
-    const slides = [...highlightBox.children];
-    const region = highlightBox.closest(".people-highlights");
-    const pause = $("#highlightPause");
-    let current = 0, paused = motion.matches;
-    const show = index => {
-      current = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => slide.hidden = i !== current);
-    };
-    const updatePause = () => { pause.textContent = paused ? "Resume rotation" : "Pause rotation"; };
-    $("#highlightPrev").addEventListener("click", () => show(current - 1));
-    $("#highlightNext").addEventListener("click", () => show(current + 1));
-    pause.addEventListener("click", () => { paused = !paused; updatePause(); });
-    updatePause();
-    window.setInterval(() => {
-      if (!paused && !document.hidden && !region.matches(":hover") && !region.contains(document.activeElement)) {
-        highlightBox.setAttribute("aria-live", "off");
-        show(current + 1);
-      }
-    }, 8000);
-    region.addEventListener("focusin", () => highlightBox.setAttribute("aria-live", "polite"));
-  }
 })();
