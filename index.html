@@ -8,8 +8,8 @@
   <title>
    Women in Leadership 5.0 | BML Munjal University
   </title>
-  <link href="style.css?v=15" rel="stylesheet"/>
-  <script defer="" src="script.js?v=16">
+  <link href="style.css?v=17" rel="stylesheet"/>
+  <script defer="" src="script.js?v=18">
   </script>
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -78,9 +78,6 @@
 
   </style>
   <style id="committee-and-hero-update">
-   #top.wil-hero {
-    background: linear-gradient(115deg, #30083e 0%, #5c0c70 50%, #830c4f 100%);
-   }
    #organising-committee .committee-controls {
     display: flex;
     justify-content: center;
@@ -234,7 +231,7 @@
      WIL 5.0
      <span aria-hidden="true">
      </span>
-     15 March 2027
+     8 April 2027
     </p>
     <div class="wil-hero-tools">
      <button aria-controls="wilHeroSearch" aria-expanded="false" aria-label="Search this page" class="wil-icon-button wil-search-icon" id="wilSearchToggle" type="button">
@@ -297,11 +294,9 @@
   <header class="wil-hero" id="top">
    <div class="hero-media" aria-hidden="true">
     <img alt="" decoding="async" src="assets/images/hero-video-poster.webp"/>
-    <video class="hero-media-video" muted loop playsinline preload="none" hidden></video>
+    <video class="hero-media-video" autoplay muted loop playsinline preload="metadata" poster="assets/images/hero-video-poster.webp"></video>
    </div>
-   <button class="hero-media-toggle" type="button" aria-label="Play background video" hidden>
-    <span aria-hidden="true">▶</span>
-   </button>
+   <button class="hero-media-toggle" type="button" aria-label="Pause background video" hidden><span aria-hidden="true">Ⅱ</span></button>
    <div aria-hidden="true" class="wil-hero-silhouettes">
     <span class="hero-edition-mark">
      05
@@ -328,74 +323,41 @@
      <p class="hero-intro">
       A day of industry dialogue, practical learning and connections that move women's leadership forward.
      </p>
-     <div class="hero-actions">
-      <a class="hero-primary-link" href="#agenda">
-       Explore the programme
-       <span aria-hidden="true">
-        ↗
-       </span>
-      </a>
-      <a class="hero-secondary-link" href="#workshops">
-       Discover the workshops
-      </a>
-      <button class="registration-status" type="button" disabled>Registrations Open Soon</button>
-     </div>
     </div>
-    <img alt="Illustration of a woman standing confidently with a flowing cape" class="hero-cape" height="1536" src="assets/images/woman-and-cape-shadow.webp" width="1024"/>
+    <div class="hero-actions">
+     <a class="hero-primary-link" href="#agenda">
+      Explore the programme
+      <span aria-hidden="true">
+       ↗
+      </span>
+     </a>
+     <a class="hero-secondary-link" href="#workshops">
+      Discover the workshops
+     </a>
+     <button class="registration-status" type="button" disabled>Registrations Open Soon</button>
+    </div>
+    <div class="hero-artwork">
+     <img alt="Illustration of a woman standing confidently with a flowing cape" class="hero-cape" height="630" src="assets/images/woman-and-cape-shadow.webp" width="791"/>
+    </div>
     <aside aria-labelledby="conference-date-heading" class="conference-date-card">
-     <p class="date-card-label" id="conference-date-heading">
-      SAVE THE DATE
-      <span>
-       PROVISIONAL
-      </span>
-     </p>
-     <time class="conference-date" datetime="2027-03-15">
-      15
-      <span>
-       March
-        
-       2027
-      </span>
-     </time>
+     <p class="visually-hidden" id="conference-date-heading">SAVE THE DATE</p>
+     <time class="conference-date" datetime="2027-04-08">8 April 2027</time>
+     <p class="date-card-label"><span>PROVISIONAL</span></p>
      <p class="conference-hours">
       9:30 AM – 6:00 PM · IST
      </p>
-     <div aria-label="Countdown to 15 March 2027, 9:30 AM India Standard Time" aria-live="off" class="conference-countdown" data-countdown-target="2027-03-15T09:30:00+05:30" role="timer">
-      <div>
-       <strong data-countdown="days">
-        —
-       </strong>
-       <span>
-        Days
-       </span>
+     <div aria-label="Countdown to 8 April 2027, 9:30 AM India Standard Time" aria-live="off" class="conference-countdown" data-countdown-target="2027-04-08T09:30:00+05:30" role="timer">
+      <div class="countdown-days">
+       <strong data-countdown="days">—</strong>
+       <span>Days<br/>remaining</span>
       </div>
-      <div>
-       <strong data-countdown="hours">
-        —
-       </strong>
-       <span>
-        Hours
-       </span>
-      </div>
-      <div>
-       <strong data-countdown="minutes">
-        —
-       </strong>
-       <span>
-        Minutes
-       </span>
-      </div>
-      <div>
-       <strong data-countdown="seconds">
-        —
-       </strong>
-       <span>
-        Seconds
-       </span>
+      <div class="countdown-clock">
+       <strong data-countdown="clock">—:—</strong>
+       <span>Hours · Minutes</span>
       </div>
      </div>
-     <p class="countdown-caption" id="countdownCaption">
-      Countdown loading · 15 March 2027, 9:30 AM IST
+     <p class="countdown-caption visually-hidden" id="countdownCaption">
+      Countdown loading · 8 April 2027, 9:30 AM IST
      </p>
      <a class="date-card-link" href="#agenda">
       View the proposed schedule
@@ -685,8 +647,8 @@
        </p>
       </div>
       <div class="schedule-date">
-       <time datetime="2027-03-15">
-        15 March 2027
+       <time datetime="2027-04-08">
+        8 April 2027
        </time>
        <span>
         Provisional date · Proposed schedule
@@ -712,7 +674,7 @@
      <ol class="schedule-list">
       <li class="schedule-item" data-session-phase="morning">
        <div class="schedule-time">
-        <time datetime="2027-03-15T09:30:00+05:30">
+        <time datetime="2027-04-08T09:30:00+05:30">
          9:30–10:00 AM
         </time>
         <span>
@@ -736,7 +698,7 @@
       </li>
       <li class="schedule-item" data-session-phase="morning">
        <div class="schedule-time">
-        <time datetime="2027-03-15T10:00:00+05:30">
+        <time datetime="2027-04-08T10:00:00+05:30">
          10:00–10:30 AM
         </time>
         <span>
@@ -760,7 +722,7 @@
       </li>
       <li class="schedule-item" data-session-phase="morning">
        <div class="schedule-time">
-        <time datetime="2027-03-15T10:30:00+05:30">
+        <time datetime="2027-04-08T10:30:00+05:30">
          10:30–11:30 AM
         </time>
         <span>
@@ -784,7 +746,7 @@
       </li>
       <li class="schedule-item schedule-break" data-session-phase="morning">
        <div class="schedule-time">
-        <time datetime="2027-03-15T11:30:00+05:30">
+        <time datetime="2027-04-08T11:30:00+05:30">
          11:30–11:45 AM
         </time>
         <span>
@@ -805,7 +767,7 @@
       </li>
       <li class="schedule-item" data-session-phase="morning">
        <div class="schedule-time">
-        <time datetime="2027-03-15T11:45:00+05:30">
+        <time datetime="2027-04-08T11:45:00+05:30">
          11:45 AM–12:45 PM
         </time>
         <span>
@@ -829,7 +791,7 @@
       </li>
       <li class="schedule-item" data-session-phase="morning">
        <div class="schedule-time">
-        <time datetime="2027-03-15T12:45:00+05:30">
+        <time datetime="2027-04-08T12:45:00+05:30">
          12:45–1:00 PM
         </time>
         <span>
@@ -853,7 +815,7 @@
       </li>
       <li class="schedule-item schedule-break" data-session-phase="afternoon">
        <div class="schedule-time">
-        <time datetime="2027-03-15T13:00:00+05:30">
+        <time datetime="2027-04-08T13:00:00+05:30">
          1:00–2:00 PM
         </time>
         <span>
@@ -874,7 +836,7 @@
       </li>
       <li class="schedule-item" data-session-phase="afternoon">
        <div class="schedule-time">
-        <time datetime="2027-03-15T14:00:00+05:30">
+        <time datetime="2027-04-08T14:00:00+05:30">
          2:00–4:00 PM
         </time>
         <span>
@@ -928,7 +890,7 @@
       </li>
       <li class="schedule-item schedule-break" data-session-phase="afternoon">
        <div class="schedule-time">
-        <time datetime="2027-03-15T16:00:00+05:30">
+        <time datetime="2027-04-08T16:00:00+05:30">
          4:00–4:15 PM
         </time>
         <span>
@@ -949,7 +911,7 @@
       </li>
       <li class="schedule-item" data-session-phase="afternoon">
        <div class="schedule-time">
-        <time datetime="2027-03-15T16:15:00+05:30">
+        <time datetime="2027-04-08T16:15:00+05:30">
          4:15–4:45 PM
         </time>
         <span>
@@ -973,7 +935,7 @@
       </li>
       <li class="schedule-item" data-session-phase="afternoon">
        <div class="schedule-time">
-        <time datetime="2027-03-15T16:45:00+05:30">
+        <time datetime="2027-04-08T16:45:00+05:30">
          4:45–5:00 PM
         </time>
         <span>
@@ -994,7 +956,7 @@
       </li>
       <li class="schedule-item" data-session-phase="afternoon" id="wil-connect">
        <div class="schedule-time">
-        <time datetime="2027-03-15T17:00:00+05:30">
+        <time datetime="2027-04-08T17:00:00+05:30">
          5:00–6:00 PM
         </time>
         <span>
@@ -2136,9 +2098,14 @@
     if (!timer) return;
     const target = Date.parse(timer.dataset.countdownTarget);
     const caption = $("#countdownCaption");
+    const days = $('[data-countdown="days"]', timer);
+    const clock = $('[data-countdown="clock"]', timer);
     if (!Number.isFinite(target)) {
       timer.hidden = true;
-      if (caption) caption.textContent = "Conference date to be confirmed.";
+      if (caption) {
+        caption.textContent = "Conference date to be confirmed.";
+        caption.classList.remove("visually-hidden");
+      }
       return;
     }
     timer.hidden = false;
@@ -2147,19 +2114,15 @@
     const stop = () => { if (interval !== null) window.clearInterval(interval); interval = null; };
     const update = () => {
       // Recalculate from the clock each tick: no accumulation of timer drift.
-      const remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
-      const values = {
-        days: Math.floor(remaining / 86400),
-        hours: Math.floor(remaining / 3600) % 24,
-        minutes: Math.floor(remaining / 60) % 60,
-        seconds: remaining % 60
-      };
-      for (const [unit, value] of Object.entries(values)) {
-        const node = $(`[data-countdown="${unit}"]`, timer);
-        if (node) node.textContent = pad(value);
-      }
+      const remaining = Math.max(0, target - Date.now());
+      const totalMinutes = Math.floor(remaining / 60000);
+      if (days) days.textContent = pad(Math.floor(totalMinutes / 1440));
+      if (clock) clock.textContent = `${pad(Math.floor(totalMinutes / 60) % 24)}:${pad(totalMinutes % 60)}`;
       if (remaining === 0) {
-        if (caption) caption.textContent = "The countdown has ended.";
+        if (caption) {
+          caption.textContent = "The countdown has ended.";
+          caption.classList.remove("visually-hidden");
+        }
         stop();
       }
     };
