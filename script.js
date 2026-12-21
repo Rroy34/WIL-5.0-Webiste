@@ -167,49 +167,42 @@
     const video = $(".hero-media-video");
     const toggle = $(".hero-media-toggle");
     if (!video || !toggle) return;
-    video.muted = true;
-    video.defaultMuted = true;
-    const update = () => {
+    const icon = $("span", toggle);
+    let startPending = false;
+    const updateToggle = () => {
       toggle.setAttribute("aria-label", video.paused ? "Play background video" : "Pause background video");
-      $("span", toggle).textContent = video.paused ? "▶" : "Ⅱ";
+      icon.textContent = video.paused ? "▶" : "Ⅱ";
     };
-    const play = () => video.play().catch(update);
-    video.addEventListener("playing", update);
-    video.addEventListener("pause", update);
-    video.addEventListener("error", () => { toggle.hidden = true; });
-    toggle.addEventListener("click", () => video.paused ? play() : video.pause());
-    video.src = conferenceVideoUrl;
-    toggle.hidden = false;
-    play();
-  }
-
-  function initialiseHeroArtwork() {
-    const artwork = $(".hero-artwork");
-    const image = $(".hero-cape", artwork);
-    const event = $("#top .conference-date-card");
-    const badge = $(".date-card-label > span", event);
-    const schedule = $(".date-card-link", event);
-    // Bounds of the foreground woman in the unchanged 791 × 630 original.
-    const head = 223 / 630;
-    const feet = 615 / 630;
-    const layout = () => {
-      if (window.matchMedia("(max-width: 700px)").matches) {
-        image.style.removeProperty("width");
-        image.style.removeProperty("top");
-        return;
+    const start = async () => {
+      if (startPending || !video.paused) return;
+      startPending = true;
+      if (!video.getAttribute("src")) video.src = conferenceVideoUrl;
+      try {
+        await video.play();
+      } catch {
+        updateToggle();
+      } finally {
+        startPending = false;
       }
-      const top = badge.getBoundingClientRect().top;
-      const bottom = schedule.getBoundingClientRect().bottom;
-      const height = (bottom - top) / (feet - head);
-      image.style.width = `${height * 791 / 630}px`;
-      image.style.top = `${top - artwork.getBoundingClientRect().top - height * head}px`;
     };
-    const observer = new ResizeObserver(layout);
-    observer.observe(event);
-    observer.observe(artwork);
-    window.addEventListener("resize", layout);
-    if (document.fonts) document.fonts.ready.then(layout);
-    layout();
+    video.addEventListener("playing", () => {
+      video.hidden = false;
+      updateToggle();
+    });
+    video.addEventListener("pause", updateToggle);
+    video.addEventListener("error", () => {
+      video.hidden = true;
+      toggle.hidden = true;
+    });
+    toggle.addEventListener("click", () => {
+      if (video.paused && !startPending) start();
+      else video.pause();
+    });
+    motion.addEventListener("change", () => {
+      if (motion.matches) video.pause();
+    });
+    toggle.hidden = false;
+    if (!motion.matches) start();
   }
 
   function initialiseVideos() {
@@ -590,7 +583,6 @@
   initialiseSchedule();
   initialiseKeynotePostcards();
   initialiseHeroVideo();
-  initialiseHeroArtwork();
   initialiseVideos();
   initialisePhotos();
   updateNavigation();
