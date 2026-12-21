@@ -4155,6 +4155,8 @@ h1,h2,h3,h4 {
   .wil-hero-copy h1 > .hero-title-line { white-space:normal; }
 }
 
+#top .hero-actions-slot { position:relative; }
+
 /* Reuse the two silhouettes from the same original image without changing its grid slot. */
 #top .hero-artwork { position:relative; pointer-events:none; }
 #top .hero-artwork > img {
@@ -4165,15 +4167,32 @@ h1,h2,h3,h4 {
   filter:brightness(0);
 }
 #top .hero-artwork-shadow {
-  clip-path:polygon(0 0,100% 0,100% 35%,84% 35%,84% 100%,0 100%);
+  clip-path:inset(0 16% 0 0);
 }
 #top .hero-artwork-woman { clip-path:inset(35% 0 1% 84%); }
 
-/* Compact countdown cards retain the existing panel, row height and spacing. */
-#top .conference-countdown { grid-template-columns:repeat(2,minmax(0,1fr)); }
+/* Compact date and countdown inside the existing panel. */
+#top .conference-date-card { max-width:320px; padding:16px; }
+#top .conference-date {
+  display:block;
+  font-size:clamp(20px,1.8vw,24px);
+  font-weight:700;
+  line-height:1.2;
+  letter-spacing:-.025em;
+  white-space:nowrap;
+}
+#top .conference-countdown {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  padding-top:12px;
+  border-top:0;
+}
+#top .conference-countdown > div { padding:10px 4px; }
 #top .countdown-days { background:#701A75; border-color:#701A75; color:#fff; }
 #top .countdown-clock { background:#fff; border-color:#5C0C70; color:#5C0C70; }
-#top .conference-countdown strong { white-space:nowrap; }
+#top .conference-countdown strong { font-size:26px; line-height:1.1; white-space:nowrap; }
+#top .conference-countdown span { margin-top:5px; font-size:9px; line-height:1.2; }
+#top .date-card-link { margin-top:12px; padding-top:0; border-top:0; }
 
 .wil-video-thumb.has-portrait-poster img { object-position:center 28%; }
 

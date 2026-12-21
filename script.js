@@ -211,57 +211,67 @@
     const woman = $(".hero-artwork-woman", slot);
     const shadow = $(".hero-artwork-shadow", slot);
     const panel = $("#top .conference-date-card");
-    const badge = $(".date-card-label > span", panel);
-    const schedule = $(".date-card-link", panel);
     const editorial = $("#top .hero-editorial");
-    // Original foreground silhouette bounds; each layer keeps the source image's proportions.
+    const actions = $(".hero-actions", editorial);
+    const actionsSlot = $(".hero-actions-slot", editorial);
     const head = 223 / 630;
     const feet = 615 / 630;
     const layout = () => {
-      const bounds = slot.getBoundingClientRect();
-      const desktop = window.matchMedia("(min-width: 1100px)").matches;
-      const badgeBounds = badge.getBoundingClientRect();
-      const linkBounds = schedule.getBoundingClientRect();
-      const height = desktop ? linkBounds.bottom - badgeBounds.top : Math.min(240, bounds.height * .9);
-      const imageHeight = height / (feet - head);
-      woman.style.width = `${imageHeight * 791 / 630}px`;
-      woman.style.top = `${(desktop ? badgeBounds.top - bounds.top : (bounds.height - height) / 2) - imageHeight * head}px`;
-      let shadowWidth = Math.min(bounds.width, bounds.height * 791 / 630);
-      if (desktop) {
-        // Use vacant space beside the written copy while leaving the copy's layout untouched.
-        const occupied = [];
-        editorial.querySelectorAll("h1,p,a,button").forEach(node => {
-          const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
-          let text;
-          while ((text = walker.nextNode())) {
-            if (!text.textContent.trim()) continue;
-            const range = document.createRange();
-            range.selectNodeContents(text);
-            occupied.push(...range.getClientRects());
-          }
-          if (node.matches("a,button")) occupied.push(node.getBoundingClientRect());
-        });
-        // Conservative bands around the original cape and shadow body avoid occupied copy.
-        const bands = [[0,.2,.4], [.2,.4,0], [.4,.6,.15], [.6,.8,.5], [.8,1,.5]];
-        const fits = width => {
-          const h = width * 630 / 791;
-          const top = linkBounds.bottom - h * feet;
-          const left = bounds.right - width;
-          return left >= 0 && bands.every(([y1,y2,x1]) => occupied.every(rect =>
-            top + y2 * h <= rect.top - 24 || top + y1 * h >= rect.bottom + 24 ||
-            left + x1 * width >= rect.right + 24 || bounds.right <= rect.left - 24));
-        };
-        shadowWidth = Math.min(height * 1.35 * 791 / 615, bounds.right);
-        while (shadowWidth > bounds.width && !fits(shadowWidth)) shadowWidth -= 2;
+      woman.style.removeProperty("translate");
+      shadow.style.removeProperty("translate");
+      panel.style.removeProperty("translate");
+      for (const property of ["position", "top", "left", "width", "flex-wrap", "translate"]) {
+        actions.style.removeProperty(property);
       }
-      shadow.style.width = `${Math.max(1, shadowWidth)}px`;
-      const shadowHeight = shadowWidth * 630 / 791;
-      shadow.style.top = `${desktop ? linkBounds.bottom - bounds.top - shadowHeight * feet : (bounds.height - shadowHeight) / 2}px`;
+      actionsSlot.style.removeProperty("height");
+      // Reserve the buttons' original flow height so the heading and hero do not move.
+      const reservedHeight = actionsSlot.getBoundingClientRect().height;
+      const bounds = slot.getBoundingClientRect();
+      const hero = $("#top").getBoundingClientRect();
+      const panelBounds = panel.getBoundingClientRect();
+      const desktop = window.matchMedia("(min-width: 1100px)").matches;
+      const sideBySide = window.matchMedia("(min-width: 901px)").matches;
+      const height = desktop ? 335 : Math.min(240, bounds.height * .9);
+      const imageHeight = height / (feet - head);
+      const gutter = 24;
+      const artworkGutter = 72;
+      const verticalGap = sideBySide ? 12 : 2;
+      // Keep the compact date panel at exactly its previously approved position.
+      const panelTop = sideBySide ? hero.top + 12 : editorial.getBoundingClientRect().bottom + verticalGap;
+      panel.style.translate = `${hero.right - gutter - panelBounds.right}px ${panelTop - panelBounds.top}px`;
+
+      woman.style.width = `${imageHeight * 791 / 630}px`;
+      woman.style.top = `${(bounds.height - height) / 2 - imageHeight * head}px`;
+      const right = hero.right - artworkGutter;
+      const targetBottom = hero.bottom - 16;
+      const availableHeight = targetBottom - panelTop - panelBounds.height - verticalGap;
+      const shadowRight = hero.right - (sideBySide ? artworkGutter : gutter);
+      const availableWidth = shadowRight - hero.left;
+      const shadowHeight = Math.max(1, Math.min(height * 1.6, availableHeight, availableWidth / .84 * 615 / 791));
+      const shadowWidth = shadowHeight * 791 / 615;
+      shadow.style.width = `${shadowWidth}px`;
+      shadow.style.right = `${-shadowWidth * .16}px`;
+      shadow.style.top = `${(bounds.height + height) / 2 - shadowHeight}px`;
+      const womanBottom = bounds.top + (bounds.height + height) / 2;
+      const shift = `${right - bounds.right}px ${targetBottom - womanBottom}px`;
+      woman.style.translate = shift;
+      shadow.style.translate = `${shadowRight - bounds.right}px ${targetBottom - womanBottom}px`;
+
+      // Desktop and landscape tablet: equal gaps and a consistent 16px gap above navigation.
+      // Narrow screens retain their existing wrapped flow to avoid crowding the artwork.
+      if (sideBySide) {
+        actionsSlot.style.height = `${reservedHeight}px`;
+        actions.style.position = "absolute";
+        actions.style.top = "0";
+        actions.style.left = "0";
+        actions.style.width = `${right - imageHeight * 791 / 630 * .16 - editorial.getBoundingClientRect().left - 24}px`;
+        actions.style.flexWrap = desktop ? "nowrap" : "wrap";
+        const row = actions.getBoundingClientRect();
+        actions.style.translate = `0px ${hero.bottom - 16 - row.bottom}px`;
+      }
     };
     const observer = new ResizeObserver(layout);
-    observer.observe(slot);
-    observer.observe(panel);
-    observer.observe(editorial);
+    for (const element of [slot, panel, editorial]) observer.observe(element);
     window.addEventListener("resize", layout);
     document.fonts?.ready.then(layout);
     layout();
