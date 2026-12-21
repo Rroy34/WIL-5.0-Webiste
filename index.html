@@ -8,8 +8,8 @@
   <title>
    Women in Leadership 5.0 | BML Munjal University
   </title>
-  <link href="style.css?v=19" rel="stylesheet"/>
-  <script defer="" src="script.js?v=20">
+  <link href="style.css?v=22" rel="stylesheet"/>
+  <script defer="" src="script.js?v=22">
   </script>
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -338,7 +338,10 @@
       <button class="registration-status" type="button" disabled>Registrations Open Soon</button>
      </div>
     </div>
-    <img alt="Illustration of a woman standing confidently with a flowing cape" class="hero-cape" height="1536" src="assets/images/woman-and-cape-shadow.webp" width="1024"/>
+    <div class="hero-cape hero-artwork" role="img" aria-label="Illustration of a woman standing confidently with a flowing cape">
+     <img class="hero-artwork-shadow" src="assets/images/woman-and-cape-shadow.webp" width="791" height="630" alt="" aria-hidden="true"/>
+     <img class="hero-artwork-woman" src="assets/images/woman-and-cape-shadow.webp" width="791" height="630" alt="" aria-hidden="true"/>
+    </div>
     <aside aria-labelledby="conference-date-heading" class="conference-date-card">
      <p class="date-card-label" id="conference-date-heading">
       SAVE THE DATE
@@ -355,37 +358,13 @@
       </span>
      </time>
      <div aria-label="Countdown to 8 April 2027, 9:30 AM India Standard Time" aria-live="off" class="conference-countdown" data-countdown-target="2027-04-08T09:30:00+05:30" role="timer">
-      <div>
-       <strong data-countdown="days">
-        —
-       </strong>
-       <span>
-        Days
-       </span>
+      <div class="countdown-days">
+       <strong data-countdown="days">—</strong>
+       <span>DAYS REMAINING</span>
       </div>
-      <div>
-       <strong data-countdown="hours">
-        —
-       </strong>
-       <span>
-        Hours
-       </span>
-      </div>
-      <div>
-       <strong data-countdown="minutes">
-        —
-       </strong>
-       <span>
-        Minutes
-       </span>
-      </div>
-      <div>
-       <strong data-countdown="seconds">
-        —
-       </strong>
-       <span>
-        Seconds
-       </span>
+      <div class="countdown-clock">
+       <strong data-countdown="clock">—:—</strong>
+       <span>HOURS · MINUTES</span>
       </div>
      </div>
      <p class="countdown-caption" id="countdownCaption">
@@ -2142,16 +2121,10 @@
     const update = () => {
       // Recalculate from the clock each tick: no accumulation of timer drift.
       const remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
-      const values = {
-        days: Math.floor(remaining / 86400),
-        hours: Math.floor(remaining / 3600) % 24,
-        minutes: Math.floor(remaining / 60) % 60,
-        seconds: remaining % 60
-      };
-      for (const [unit, value] of Object.entries(values)) {
-        const node = $(`[data-countdown="${unit}"]`, timer);
-        if (node) node.textContent = pad(value);
-      }
+      const days = $('[data-countdown="days"]', timer);
+      const clock = $('[data-countdown="clock"]', timer);
+      if (days) days.textContent = pad(Math.floor(remaining / 86400));
+      if (clock) clock.textContent = `${pad(Math.floor(remaining / 3600) % 24)}:${pad(Math.floor(remaining / 60) % 60)}`;
       if (remaining === 0) {
         if (caption) caption.textContent = "The countdown has ended.";
         stop();

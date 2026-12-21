@@ -205,6 +205,68 @@
     if (!motion.matches) start();
   }
 
+  function initialiseHeroArtwork() {
+    const slot = $(".hero-artwork");
+    if (!slot) return;
+    const woman = $(".hero-artwork-woman", slot);
+    const shadow = $(".hero-artwork-shadow", slot);
+    const panel = $("#top .conference-date-card");
+    const badge = $(".date-card-label > span", panel);
+    const schedule = $(".date-card-link", panel);
+    const editorial = $("#top .hero-editorial");
+    // Original foreground silhouette bounds; each layer keeps the source image's proportions.
+    const head = 223 / 630;
+    const feet = 615 / 630;
+    const layout = () => {
+      const bounds = slot.getBoundingClientRect();
+      const desktop = window.matchMedia("(min-width: 1100px)").matches;
+      const badgeBounds = badge.getBoundingClientRect();
+      const linkBounds = schedule.getBoundingClientRect();
+      const height = desktop ? linkBounds.bottom - badgeBounds.top : Math.min(240, bounds.height * .9);
+      const imageHeight = height / (feet - head);
+      woman.style.width = `${imageHeight * 791 / 630}px`;
+      woman.style.top = `${(desktop ? badgeBounds.top - bounds.top : (bounds.height - height) / 2) - imageHeight * head}px`;
+      let shadowWidth = Math.min(bounds.width, bounds.height * 791 / 630);
+      if (desktop) {
+        // Use vacant space beside the written copy while leaving the copy's layout untouched.
+        const occupied = [];
+        editorial.querySelectorAll("h1,p,a,button").forEach(node => {
+          const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+          let text;
+          while ((text = walker.nextNode())) {
+            if (!text.textContent.trim()) continue;
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            occupied.push(...range.getClientRects());
+          }
+          if (node.matches("a,button")) occupied.push(node.getBoundingClientRect());
+        });
+        // Conservative bands around the original cape and shadow body avoid occupied copy.
+        const bands = [[0,.2,.4], [.2,.4,0], [.4,.6,.15], [.6,.8,.5], [.8,1,.5]];
+        const fits = width => {
+          const h = width * 630 / 791;
+          const top = linkBounds.bottom - h * feet;
+          const left = bounds.right - width;
+          return left >= 0 && bands.every(([y1,y2,x1]) => occupied.every(rect =>
+            top + y2 * h <= rect.top - 24 || top + y1 * h >= rect.bottom + 24 ||
+            left + x1 * width >= rect.right + 24 || bounds.right <= rect.left - 24));
+        };
+        shadowWidth = Math.min(height * 1.35 * 791 / 615, bounds.right);
+        while (shadowWidth > bounds.width && !fits(shadowWidth)) shadowWidth -= 2;
+      }
+      shadow.style.width = `${Math.max(1, shadowWidth)}px`;
+      const shadowHeight = shadowWidth * 630 / 791;
+      shadow.style.top = `${desktop ? linkBounds.bottom - bounds.top - shadowHeight * feet : (bounds.height - shadowHeight) / 2}px`;
+    };
+    const observer = new ResizeObserver(layout);
+    observer.observe(slot);
+    observer.observe(panel);
+    observer.observe(editorial);
+    window.addEventListener("resize", layout);
+    document.fonts?.ready.then(layout);
+    layout();
+  }
+
   function initialiseVideos() {
     const dialog = make("dialog", "wil-video-modal");
     dialog.setAttribute("aria-labelledby", "wilVideoModalTitle");
@@ -583,6 +645,7 @@
   initialiseSchedule();
   initialiseKeynotePostcards();
   initialiseHeroVideo();
+  initialiseHeroArtwork();
   initialiseVideos();
   initialisePhotos();
   updateNavigation();
