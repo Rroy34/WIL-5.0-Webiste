@@ -214,6 +214,9 @@
     const editorial = $("#top .hero-editorial");
     const actions = $(".hero-actions", editorial);
     const actionsSlot = $(".hero-actions-slot", editorial);
+    const heroElement = $("#top");
+    const upperNav = $(".wil-hero-top");
+    const lowerNav = $("#wilSectionNav");
     const head = 223 / 630;
     const feet = 615 / 630;
     const layout = () => {
@@ -224,12 +227,18 @@
         actions.style.removeProperty(property);
       }
       actionsSlot.style.removeProperty("height");
+      const desktop = window.matchMedia("(min-width: 1100px)").matches;
+      if (desktop) {
+        const navigationHeight = upperNav.getBoundingClientRect().height + lowerNav.getBoundingClientRect().height;
+        heroElement.style.setProperty("--hero-viewport-height", `${Math.max(0, window.innerHeight - navigationHeight)}px`);
+      } else {
+        heroElement.style.removeProperty("--hero-viewport-height");
+      }
       // Reserve the buttons' original flow height so the heading and hero do not move.
       const reservedHeight = actionsSlot.getBoundingClientRect().height;
       const bounds = slot.getBoundingClientRect();
       const hero = $("#top").getBoundingClientRect();
       const panelBounds = panel.getBoundingClientRect();
-      const desktop = window.matchMedia("(min-width: 1100px)").matches;
       const sideBySide = window.matchMedia("(min-width: 901px)").matches;
       const height = desktop ? 335 : Math.min(240, bounds.height * .9);
       const imageHeight = height / (feet - head);
@@ -271,7 +280,7 @@
       }
     };
     const observer = new ResizeObserver(layout);
-    for (const element of [slot, panel, editorial]) observer.observe(element);
+    for (const element of [slot, panel, editorial, upperNav, lowerNav]) observer.observe(element);
     window.addEventListener("resize", layout);
     document.fonts?.ready.then(layout);
     layout();
